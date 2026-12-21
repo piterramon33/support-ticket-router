@@ -1,0 +1,16 @@
+{
+  "name": "tfidf_logreg_10",
+  "method": "tfidf_logreg",
+  "per_class": 10,
+  "train_rows": 770,
+  "n": 500,
+  "intent_accuracy": 0.658,
+  "intent_accuracy_ci95": [
+    0.6154,
+    0.6982
+  ],
+  "queue_accuracy": 0.846,
+  "both_correct": 0.658,
+  "valid_json": 1.0,
+  "intent_in_taxonomy": 1.0
+}

@@ -1,0 +1,28 @@
+seed: 42
+
+data:
+  source: PolyAI/banking77
+  dir: data
+  val_per_class: 5        # held out of the official train split, never trained on
+
+model:
+  base: Qwen/Qwen2.5-0.5B-Instruct
+  max_new_tokens: 64
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+train:
+  batch_size: 8
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  threads: 4
+
+eval:
+  n_test: 500             # first n rows of the pre-shuffled test file
+  retrieval_k: 8

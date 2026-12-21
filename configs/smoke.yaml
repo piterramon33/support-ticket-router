@@ -1,0 +1,29 @@
+# Pipeline check with a 135M model. Its numbers say nothing about quality.
+seed: 42
+
+data:
+  source: PolyAI/banking77
+  dir: data
+  val_per_class: 5
+
+model:
+  base: HuggingFaceTB/SmolLM2-135M-Instruct
+  max_new_tokens: 64
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+train:
+  batch_size: 8
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  threads: 4
+
+eval:
+  n_test: 10
+  retrieval_k: 4

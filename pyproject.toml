@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticket-router"
+version = "0.1.0"
+description = "Fine-tune a small open-source LLM to route banking support tickets, and measure it against prompting."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch",
+    "transformers",
+    "peft",
+    "datasets",
+    "scikit-learn",
+    "pyyaml",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+router-data = "ticket_router.data:main"
+router-train = "ticket_router.train:main"
+router-eval = "ticket_router.evaluate:main"
+router-baseline = "ticket_router.baseline:main"
+router-report = "ticket_router.report:main"
+router-predict = "ticket_router.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
