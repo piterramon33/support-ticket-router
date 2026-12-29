@@ -1,5 +1,7 @@
 # Support Ticket Router: fine-tuning vs prompting
 
+[![CI](https://github.com/piterramon33/support-ticket-router/actions/workflows/ci.yml/badge.svg)](https://github.com/piterramon33/support-ticket-router/actions/workflows/ci.yml)
+
 A small open-source LLM is fine-tuned with LoRA to route banking support tickets, and
 measured against the three things you would try first: a prompt, a better prompt, and a
 classical classifier.
